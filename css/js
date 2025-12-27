@@ -1,0 +1,38 @@
+// Aguarda o carregamento completo do HTML antes de executar o script
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Seleciona o formulário através da tag (conforme o seu HTML original)
+    const formulario = document.querySelector('form');
+
+    // Adiciona o evento de submissão ao formulário
+    formulario.addEventListener('submit', function(event) {
+        // Impede o comportamento padrão de recarregar a página ao enviar
+        event.preventDefault();
+
+        // Captura exata dos valores dos campos utilizando os IDs definidos no HTML
+        const dadosColetados = {
+            nome: document.getElementById('nome').value,
+            email: document.getElementById('email').value,
+            telefone: document.getElementById('telefone').value
+        };
+
+        // Validação lógica: Verifica se os campos obrigatórios estão preenchidos
+        if (dadosColetados.nome && dadosColetados.email) {
+            // Exibe os dados no console para conferência técnica
+            console.log("--- Relatório de Coleta de Dados ---");
+            console.log("Nome do Usuário: " + dadosColetados.nome);
+            console.log("E-mail Registrado: " + dadosColetados.email);
+            console.log("Telefone de Contato: " + (dadosColetados.telefone || "Não informado"));
+            console.log("------------------------------------");
+
+            // Feedback visual para o usuário
+            alert(`Obrigado, ${dadosColetados.nome}! Seus dados foram coletados com sucesso.`);
+
+            // Limpa o formulário após a coleta bem-sucedida
+            formulario.reset();
+        } else {
+            // Tratamento de erro caso a validação do navegador falhe
+            alert("Erro: Certifique-se de preencher Nome e E-mail corretamente.");
+        }
+    });
+});
